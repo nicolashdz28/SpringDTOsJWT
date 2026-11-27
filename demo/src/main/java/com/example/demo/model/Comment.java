@@ -1,10 +1,7 @@
 package com.example.demo.model;
 
-import java.util.Optional;
-
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -18,8 +15,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -28,7 +25,6 @@ import lombok.Setter;
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Setter 
     private String id;
     private String username;
     private String comentario_corto;
@@ -39,7 +35,5 @@ public class Comment {
     
     @JsonBackReference
     @ManyToOne(fetch=FetchType.LAZY)
-    @Setter
     private Producto producto;
-
 }

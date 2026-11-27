@@ -1,11 +1,11 @@
 package com.example.demo.model;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -13,8 +13,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -22,10 +22,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.HashSet;
-import java.util.Set;
-
 @Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -34,7 +32,6 @@ import java.util.Set;
 public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Setter 
     private String id;
 
     private String nombre;
@@ -46,15 +43,16 @@ public class Producto {
 
     @JsonManagedReference
     @OneToMany(mappedBy = "producto",cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private Set<Comment> comentarios;
+    @Builder.Default
+    private Set<Comment> comentarios = new HashSet<>();
 
     @JsonManagedReference
     @OneToMany(mappedBy = "producto",cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @Setter 
-    private Set<Image> imagenes;
+    @Builder.Default
+    private Set<Image> imagenes = new HashSet<>();
 
     @JsonBackReference
     @ManyToMany(mappedBy = "productos", fetch = FetchType.EAGER)
-    @Setter 
+    @Builder.Default
     private Set<Department> deparments = new HashSet<>();
 }
